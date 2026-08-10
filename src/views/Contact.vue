@@ -319,6 +319,7 @@ const handleSubmit = () => {
 
 .card-details {
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
 }
@@ -333,6 +334,8 @@ const handleSubmit = () => {
     font-weight: 600;
     font-size: 0.95rem;
     text-decoration: none;
+    overflow-wrap: break-word;
+    word-break: break-all;
 }
 
 .detail-value:hover {
@@ -513,18 +516,44 @@ const handleSubmit = () => {
 @media (max-width: 768px) {
     .contact-dashboard-page {
         padding: 1.25rem 0 4rem;
+        max-width: 100vw;
+        overflow-x: hidden;
     }
     .page-title {
         font-size: 2.2rem;
+        overflow-wrap: break-word;
+        word-break: break-word;
+    }
+    .page-subtitle {
+        font-size: 0.95rem;
+    }
+    .contact-grid {
+        gap: 2rem;
+    }
+    .info-card {
+        padding: 1rem 1.15rem;
+        gap: 0.75rem;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .social-card {
+        padding: 1rem;
+        max-width: 100%;
+        box-sizing: border-box;
     }
     .form-row, .social-cards-grid {
         grid-template-columns: 1fr;
     }
     .contact-form-card {
         padding: 1.5rem 1.25rem;
+        max-width: 100%;
+        box-sizing: border-box;
     }
-    .info-card {
-        padding: 1rem 1.25rem;
+    .form-group input,
+    .form-group textarea {
+        font-size: 0.9rem;
+        box-sizing: border-box;
+        max-width: 100%;
     }
 }
 </style>

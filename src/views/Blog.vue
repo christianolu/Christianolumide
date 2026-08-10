@@ -250,7 +250,7 @@ const closePost = () => {
                         </div>
                     </div>
 
-                    <h2 class="post-title">{{ post.title }}</h2>
+                    <h2 class="post-title" @click="openPost(post)" title="Click to read article">{{ post.title }}</h2>
                     <p class="post-summary">{{ post.summary }}</p>
 
                     <div class="post-footer">
@@ -473,6 +473,12 @@ const closePost = () => {
     color: var(--text-main);
     margin-bottom: 0.75rem;
     font-weight: 800;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.post-title:hover {
+    color: #d97706;
 }
 
 .post-summary {

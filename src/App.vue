@@ -585,7 +585,7 @@ const toggleMobileSidebar = () => {
 .footer-tech {
     font-family: var(--font-mono);
     font-size: 0.775rem;
-    color: var(--accent-blue);
+    color: #d97706;
     font-weight: 600;
 }
 
@@ -628,6 +628,36 @@ const toggleMobileSidebar = () => {
         flex-direction: column;
         gap: 1rem;
         text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-dashboard {
+        margin-top: 3rem;
+        padding: 2rem 1.25rem;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+        text-align: center;
+    }
+
+    .footer-left {
+        flex-direction: column;
+        gap: 4px;
+        align-items: center;
+    }
+
+    .footer-sep {
+        display: none;
+    }
+
+    .footer-right {
+        flex-direction: column;
+        gap: 6px;
+        align-items: center;
     }
 }
 

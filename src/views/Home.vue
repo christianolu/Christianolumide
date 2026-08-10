@@ -905,8 +905,7 @@ const closeProjectModal = () => {
 /* DRAWER SCREENSHOT IMAGE SPACE */
 .drawer-image-space {
     width: 100%;
-    height: 240px;
-    min-height: 240px;
+    height: auto;
     flex-shrink: 0;
     background: #020617;
     border: 1px solid rgba(255, 255, 255, 0.15);
@@ -918,6 +917,7 @@ const closeProjectModal = () => {
 }
 
 .drawer-image-space.placeholder {
+    height: 200px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -928,15 +928,15 @@ const closeProjectModal = () => {
 .drawer-image-space a {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
     position: relative;
 }
 
 .drawer-screenshot-img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
+    height: auto;
+    display: block;
+    object-fit: contain;
     transition: transform 0.4s ease;
 }
 
@@ -1305,8 +1305,23 @@ const closeProjectModal = () => {
         gap: 1.5rem;
     }
     .drawer-modal {
-        padding: 1.75rem 1.25rem;
+        padding: 1.75rem 1.25rem 3rem;
         max-width: 100%;
+        box-sizing: border-box;
+    }
+    .drawer-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.85rem;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .drawer-footer a,
+    .drawer-footer button {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        box-sizing: border-box;
     }
     .activity-badges-row {
         flex-direction: column;
