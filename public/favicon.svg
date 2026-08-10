@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="amberGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="50%" stop-color="#ea580c" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Dark Background Box -->
+  <rect x="5" y="5" width="90" height="90" rx="24" fill="url(#bgGrad)" stroke="rgba(217, 119, 6, 0.4)" stroke-width="3" />
+
+  <!-- Code Bracket Icons & Monogram Motif in Amber Gold -->
+  <path d="M 32 36 L 22 50 L 32 64" fill="none" stroke="url(#amberGlow)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 68 36 L 78 50 L 68 64" fill="none" stroke="url(#amberGlow)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="50" cy="50" r="9" fill="none" stroke="url(#amberGlow)" stroke-width="6.5" />
+</svg>

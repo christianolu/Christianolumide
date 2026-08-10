@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { Mail, Phone, MapPin, Send, Github, Twitter, Linkedin, Facebook } from 'lucide-vue-next'
+import { Mail, Phone, MapPin, Send, Github, Twitter, Linkedin, Facebook, Copy, Check, Sparkles, MessageSquare } from 'lucide-vue-next'
 
 const form = ref({
     name: '',
@@ -11,113 +11,209 @@ const form = ref({
 
 const submitting = ref(false)
 const submitStatus = ref(null)
+const copiedField = ref(null)
 
-const handleSubmit = async () => {
+const copyToClipboard = (text, fieldName) => {
+    navigator.clipboard.writeText(text)
+    copiedField.value = fieldName
+    setTimeout(() => {
+        copiedField.value = null
+    }, 2500)
+}
+
+const handleSubmit = () => {
     submitting.value = true
     submitStatus.value = null
 
+    const phoneNumber = '2349046552650'
+    const formattedMessage = `*New Contact Message*%0A%0A*Name:* ${encodeURIComponent(form.value.name)}%0A*Email:* ${encodeURIComponent(form.value.email)}%0A*Subject:* ${encodeURIComponent(form.value.subject)}%0A%0A*Message:*%0A${encodeURIComponent(form.value.message)}`
+
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${formattedMessage}`
+
+    // Open WhatsApp in new tab
+    window.open(whatsappUrl, '_blank')
+
+    submitStatus.value = {
+        type: 'success',
+        message: 'Redirecting to WhatsApp to send your message directly to 09046552650!'
+    }
+
+    submitting.value = false
+
     setTimeout(() => {
-        submitting.value = false
-        submitStatus.value = {
-            type: 'success',
-            message: 'Transmission received. I will respond shortly.'
-        }
-
-        form.value = { name: '', email: '', subject: '', message: '' }
-
-        setTimeout(() => { submitStatus.value = null }, 5000)
-    }, 1500)
+        submitStatus.value = null
+    }, 6000)
 }
 </script>
 
 <template>
-    <div class="contact">
+    <div class="contact-dashboard-page">
         <div class="container">
-            <header class="page-header">
-                <h2 class="section-label">01 // Connection</h2>
-                <h1 class="page-title">Let's <span class="gradient-text">Sync.</span></h1>
-                <p class="page-subtitle">Available for collaborations, engineering roles, or community architecture.</p>
+            <!-- PAGE HEADER -->
+            <header class="page-header-bar">
+                <span class="section-tag">// GET IN TOUCH</span>
+                <h1 class="page-title">Contact <span class="gradient-text">Me</span></h1>
+                <p class="page-subtitle">
+                    Available for full-stack engineering roles, software consultations, e-commerce & logistics web platforms, or custom software projects.
+                </p>
             </header>
 
             <div class="contact-grid">
-                <div class="contact-info">
+                <!-- LEFT COLUMN: DIRECT LINES & SOCIAL PROFILES -->
+                <div class="contact-left-col">
                     <div class="info-group">
-                        <h3 class="group-label">Direct Lines</h3>
-                        <div class="info-cards">
-                            <div class="info-card glass-card">
-                                <Mail :size="20" />
-                                <div class="card-text">
-                                    <span>Email</span>
-                                    <a href="mailto:christianolumide04@gmail.com">christianolumide04@gmail.com</a>
+                        <h3 class="group-title">Direct Contact Info</h3>
+                        <div class="info-cards-list">
+                            <!-- Email Card -->
+                            <div class="info-card dashboard-card">
+                                <div class="card-icon-wrapper blue">
+                                    <Mail :size="18" />
                                 </div>
+                                <div class="card-details">
+                                    <span class="detail-label">Email Address</span>
+                                    <a href="mailto:christianolumide04@gmail.com" class="detail-value">christianolumide04@gmail.com</a>
+                                </div>
+                                <button 
+                                    @click="copyToClipboard('christianolumide04@gmail.com', 'email')" 
+                                    class="copy-btn" 
+                                    title="Copy Email"
+                                >
+                                    <Check v-if="copiedField === 'email'" :size="15" class="check-icon" />
+                                    <Copy v-else :size="15" />
+                                </button>
                             </div>
-                            <div class="info-card glass-card">
-                                <Phone :size="20" />
-                                <div class="card-text">
-                                    <span>Phone/WhatsApp</span>
-                                    <a href="tel:09046552650">09046552650</a>
+
+                            <!-- Phone Card -->
+                            <div class="info-card dashboard-card">
+                                <div class="card-icon-wrapper cyan">
+                                    <Phone :size="18" />
                                 </div>
+                                <div class="card-details">
+                                    <span class="detail-label">Phone & WhatsApp</span>
+                                    <a href="tel:09046552650" class="detail-value">09046552650</a>
+                                </div>
+                                <button 
+                                    @click="copyToClipboard('09046552650', 'phone')" 
+                                    class="copy-btn" 
+                                    title="Copy Phone Number"
+                                >
+                                    <Check v-if="copiedField === 'phone'" :size="15" class="check-icon" />
+                                    <Copy v-else :size="15" />
+                                </button>
                             </div>
-                            <div class="info-card glass-card">
-                                <MapPin :size="20" />
-                                <div class="card-text">
-                                    <span>Location</span>
-                                    <p>Ikotun, Lagos, NG</p>
+
+                            <!-- Location Card -->
+                            <div class="info-card dashboard-card">
+                                <div class="card-icon-wrapper emerald">
+                                    <MapPin :size="18" />
                                 </div>
+                                <div class="card-details">
+                                    <span class="detail-label">Location</span>
+                                    <p class="detail-value">Ikotun, Lagos, Nigeria</p>
+                                </div>
+                                <span class="tz-badge">WAT / GMT+1</span>
                             </div>
                         </div>
                     </div>
 
+                    <!-- Social Networks -->
                     <div class="info-group">
-                        <h3 class="group-label">Social Nodes</h3>
-                        <div class="social-grid">
-                            <a href="https://github.com/christianolu" target="_blank" class="social-node glass-card">
-                                <Github />
+                        <h3 class="group-title">Social Profiles</h3>
+                        <div class="social-cards-grid">
+                            <a href="https://github.com/christianolu" target="_blank" class="social-card dashboard-card">
+                                <Github :size="22" />
+                                <div class="social-meta">
+                                    <strong>GitHub</strong>
+                                    <span>@christianolu</span>
+                                </div>
                             </a>
-                            <a href="https://x.com/christianolu" target="_blank" class="social-node glass-card">
-                                <Twitter />
+                            <a href="https://x.com/christianolu" target="_blank" class="social-card dashboard-card">
+                                <Twitter :size="22" />
+                                <div class="social-meta">
+                                    <strong>Twitter / X</strong>
+                                    <span>@christianolu</span>
+                                </div>
                             </a>
-                            <a href="https://www.linkedin.com/in/christian-olumide-a9380795/" 
-                                target="_blank" class="social-node glass-card">
-                                <Linkedin />
+                            <a href="https://www.linkedin.com/in/christian-olumide-a9380795/" target="_blank" class="social-card dashboard-card">
+                                <Linkedin :size="22" />
+                                <div class="social-meta">
+                                    <strong>LinkedIn</strong>
+                                    <span>Christian Olumide</span>
+                                </div>
                             </a>
-                            <a href="https://www.facebook.com/christianolumide" 
-                                target="_blank" class="social-node glass-card">
-                                <Facebook />
+                            <a href="https://www.facebook.com/christianolumide" target="_blank" class="social-card dashboard-card">
+                                <Facebook :size="22" />
+                                <div class="social-meta">
+                                    <strong>Facebook</strong>
+                                    <span>Christian Olumide</span>
+                                </div>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <div class="contact-form-container">
-                    <form @submit.prevent="handleSubmit" class="contact-form glass-card">
+                <!-- RIGHT COLUMN: INTERACTIVE FORM -->
+                <div class="contact-right-col">
+                    <form @submit.prevent="handleSubmit" class="contact-form-card dashboard-card">
+                        <div class="form-header-box">
+                            <div class="form-badge-pill">
+                                <MessageSquare :size="15" />
+                                <span>Get In Touch</span>
+                            </div>
+                            <h2>Send a Message</h2>
+                            <p>Fill out the form below to send a message directly to my inbox.</p>
+                        </div>
+
                         <div class="form-row">
                             <div class="form-group">
-                                <label>Name</label>
-                                <input type="text" v-model="form.name" required placeholder="User-01" />
+                                <label for="name">Your Full Name</label>
+                                <input 
+                                    id="name" 
+                                    type="text" 
+                                    v-model="form.name" 
+                                    required 
+                                    placeholder="e.g. Alex Morgan" 
+                                />
                             </div>
                             <div class="form-group">
-                                <label>Email</label>
-                                <input type="email" v-model="form.email" required placeholder="user@domain.com" />
+                                <label for="email">Your Email Address</label>
+                                <input 
+                                    id="email" 
+                                    type="email" 
+                                    v-model="form.email" 
+                                    required 
+                                    placeholder="alex@company.com" 
+                                />
                             </div>
                         </div>
 
                         <div class="form-group">
-                            <label>Subject</label>
-                            <input type="text" v-model="form.subject" required
-                                placeholder="Project architecture / Hello" />
+                            <label for="subject">Subject</label>
+                            <input 
+                                id="subject" 
+                                type="text" 
+                                v-model="form.subject" 
+                                required 
+                                placeholder="e.g. E-Commerce / Full-Stack Project Inquiry" 
+                            />
                         </div>
 
                         <div class="form-group">
-                            <label>Message</label>
-                            <textarea v-model="form.message" required rows="6"
-                                placeholder="Transmission content..."></textarea>
+                            <label for="message">Message</label>
+                            <textarea 
+                                id="message" 
+                                v-model="form.message" 
+                                required 
+                                rows="5" 
+                                placeholder="Tell me about your project, timelines, or scope..."
+                            ></textarea>
                         </div>
 
-                        <button type="submit" class="submit-btn" :disabled="submitting">
-                            <span v-if="!submitting">Send Transmission</span>
-                            <span v-else>Processing...</span>
-                            <Send v-if="!submitting" :size="18" />
+                        <button type="submit" class="btn-workstation-primary submit-btn" :disabled="submitting">
+                            <span v-if="!submitting">Send Message</span>
+                            <span v-else>Sending...</span>
+                            <Send v-if="!submitting" :size="16" />
+                            <Sparkles v-else :size="16" />
                         </button>
 
                         <transition name="status">
@@ -133,230 +229,302 @@ const handleSubmit = async () => {
 </template>
 
 <style scoped>
-.contact {
-    padding-top: 12rem;
-    padding-bottom: 8rem;
-    min-height: 100vh;
+.contact-dashboard-page {
+    padding: 2.5rem 0 6rem;
 }
 
-.page-header {
-    margin-bottom: 6rem;
+.page-header-bar {
+    max-width: 750px;
+    margin-bottom: 3rem;
 }
 
-.section-label {
-    font-size: 0.9rem;
-    color: var(--accent-cyan);
-    text-transform: uppercase;
-    letter-spacing: 4px;
-    margin-bottom: 1.5rem;
-    font-weight: 600;
+.section-tag {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    display: block;
 }
 
 .page-title {
-    font-size: clamp(3rem, 8vw, 5rem);
-    font-weight: 700;
-    letter-spacing: -3px;
-    margin-bottom: 1.5rem;
-    line-height: 1;
-}
-
-.gradient-text {
-    background: linear-gradient(to right, #3b82f6, #06b6d4);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+    color: var(--text-main);
 }
 
 .page-subtitle {
-    font-size: 1.25rem;
     color: var(--text-secondary);
-    max-width: 500px;
+    font-size: 1.1rem;
+    line-height: 1.6;
 }
 
 .contact-grid {
     display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 5rem;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 3rem;
 }
 
-.info-group {
-    margin-bottom: 4rem;
+.group-title {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    margin-bottom: 1.25rem;
+    font-family: var(--font-heading);
 }
 
-.group-label {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 1.5rem;
-}
-
-.info-cards {
+.info-cards-list {
     display: flex;
     flex-direction: column;
-    gap: 1.2rem;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
 }
 
 .info-card {
-    padding: 1.5rem 2rem;
+    padding: 1.25rem 1.5rem;
     display: flex;
     align-items: center;
-    gap: 1.5rem;
-    transition: all 0.3s;
+    gap: 1.25rem;
+    position: relative;
 }
 
-.info-card:hover {
-    border-color: var(--primary-glow);
-    background: rgba(59, 130, 246, 0.05);
-}
-
-.info-card svg {
-    color: var(--primary-glow);
-}
-
-.card-text span {
-    display: block;
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-    margin-bottom: 2px;
-}
-
-.card-text a,
-.card-text p {
-    color: white;
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 1.1rem;
-}
-
-.social-grid {
-    display: flex;
-    gap: 1rem;
-}
-
-.social-node {
-    width: 60px;
-    height: 60px;
+.card-icon-wrapper {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
-    transition: all 0.3s;
 }
 
-.social-node:hover {
-    color: var(--accent-cyan);
-    border-color: var(--accent-cyan);
-    transform: translateY(-4px);
+.card-icon-wrapper.blue {
+    background: rgba(217, 119, 6, 0.08);
+    color: #d97706;
+    border: 1px solid rgba(217, 119, 6, 0.25);
 }
 
-.contact-form {
-    padding: 3rem;
+.card-icon-wrapper.cyan {
+    background: rgba(234, 88, 12, 0.08);
+    color: #ea580c;
+    border: 1px solid rgba(234, 88, 12, 0.25);
+}
+
+.card-icon-wrapper.emerald {
+    background: rgba(217, 119, 6, 0.08);
+    color: #d97706;
+    border: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.card-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.detail-value {
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+
+.detail-value:hover {
+    color: var(--accent-blue);
+}
+
+.copy-btn {
+    background: #f8fafc;
+    border: 1px solid var(--border-card);
+    color: var(--text-secondary);
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.copy-btn:hover {
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+
+.check-icon {
+    color: var(--accent-emerald);
+}
+
+.tz-badge {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-blue);
+    background: rgba(37, 99, 235, 0.08);
+    padding: 3px 10px;
+    border-radius: 100px;
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    font-weight: 600;
+}
+
+.social-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.social-card {
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--text-main);
+    transition: all 0.25s ease;
+}
+
+.social-card:hover {
+    border-color: var(--accent-blue);
+    transform: translateY(-2px);
+}
+
+.social-card svg {
+    color: var(--accent-blue);
+}
+
+.social-meta {
+    display: flex;
+    flex-direction: column;
+}
+
+.social-meta strong {
+    font-size: 0.9rem;
+}
+
+.social-meta span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* FORM CARD */
+.contact-form-card {
+    padding: 2.75rem;
+}
+
+.form-header-box {
+    margin-bottom: 2rem;
+}
+
+.form-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.775rem;
+    color: var(--accent-blue);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.form-header-box h2 {
+    font-size: 2rem;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.form-header-box p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
 }
 
 .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
+    gap: 1.25rem;
 }
 
 .form-group {
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
 }
 
 .form-group label {
     display: block;
-    font-size: 0.8rem;
+    font-size: 0.775rem;
     color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 0.75rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
 }
 
 .form-group input,
 .form-group textarea {
     width: 100%;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    padding: 1rem 1.5rem;
-    color: white;
+    background: #f8fafc;
+    border: 1px solid var(--border-card);
+    border-radius: 10px;
+    padding: 0.85rem 1.15rem;
+    color: var(--text-main);
     font-family: inherit;
-    font-size: 1rem;
-    transition: all 0.3s;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
     outline: none;
-    border-color: var(--primary-glow);
-    background: rgba(59, 130, 246, 0.05);
+    border-color: var(--accent-blue);
+    background: #ffffff;
 }
 
 .submit-btn {
     width: 100%;
-    padding: 1.25rem;
-    background: white;
-    color: black;
-    border: none;
-    border-radius: 12px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    transition: all 0.3s;
-}
-
-.submit-btn:hover:not(:disabled) {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
-}
-
-.submit-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
 }
 
 .status-msg {
     margin-top: 1.5rem;
     padding: 1rem;
-    border-radius: 12px;
+    border-radius: 10px;
     text-align: center;
     font-weight: 600;
     font-size: 0.9rem;
 }
 
 .status-msg.success {
-    background: rgba(34, 197, 94, 0.1);
-    color: #22c55e;
-    border: 1px solid rgba(34, 197, 94, 0.2);
+    background: rgba(217, 119, 6, 0.1);
+    color: #d97706;
+    border: 1px solid rgba(217, 119, 6, 0.25);
 }
 
-.status-enter-active,
-.status-leave-active {
-    transition: all 0.3s;
-}
-
-.status-enter-from,
-.status-leave-to {
-    opacity: 0;
-    transform: translateY(-10px);
-}
-
-@media (max-width: 992px) {
+@media (max-width: 1024px) {
     .contact-grid {
         grid-template-columns: 1fr;
-        gap: 4rem;
     }
 }
 
 @media (max-width: 768px) {
-    .form-row {
+    .contact-dashboard-page {
+        padding: 1.25rem 0 4rem;
+    }
+    .page-title {
+        font-size: 2.2rem;
+    }
+    .form-row, .social-cards-grid {
         grid-template-columns: 1fr;
     }
-
-    .contact-form {
-        padding: 2rem;
+    .contact-form-card {
+        padding: 1.5rem 1.25rem;
+    }
+    .info-card {
+        padding: 1rem 1.25rem;
     }
 }
 </style>

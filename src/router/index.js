@@ -21,8 +21,26 @@ const router = createRouter({
             name: 'contact',
             component: Contact
         }
-    ]
+    ],
+    scrollBehavior(to, from, savedPosition) {
+        if (savedPosition) {
+            return savedPosition
+        } else if (to.hash) {
+            return {
+                el: to.hash,
+                behavior: 'smooth'
+            }
+        } else {
+            return { top: 0, left: 0 }
+        }
+    }
+})
+
+// Guaranteed scroll to top after every route navigation
+router.afterEach((to) => {
+    if (!to.hash) {
+        window.scrollTo(0, 0)
+    }
 })
 
 export default router
-
